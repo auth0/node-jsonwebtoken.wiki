@@ -1,1 +1,1 @@
-Welcome to the node-jsonwebtoken wiki! By: MOHAMMED ISRAIL
+Welcome to the node-jsonwebtoken wiki!
