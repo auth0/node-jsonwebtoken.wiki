@@ -8,6 +8,11 @@ This PR removes default support for `none` on the verify method, in order to use
 
 Prior to v9 we would default to then `none` algorithm if an unsigned token was being verified, now we require it to configured in the algorithms option.
 
+```javascript
+const unsigned = jwt.sign({ foo: 'bar' }, 'secret', { algorithm: 'none' });
+const decoded = jwt.verify(unsigned, undefined, { algorithms: ['none'] });
+```
+
 #### Signing
 
 Nothing has changed with the API signing, but just to be aware you will need to specify the `none` algorithm when wanting to create unsigned tokens.
@@ -16,10 +21,6 @@ Nothing has changed with the API signing, but just to be aware you will need to 
 const sign_none = jwt.sign({ foo: 'bar' }, undefined, { algorithm: 'none' });
 ```
 
-```javascript
-const unsigned = jwt.sign({ foo: 'bar' }, 'secret', { algorithm: 'none' });
-const decoded = jwt.verify(unsigned, undefined, { algorithms: ['none'] });
-```
 
 ### [fix!: Prevent accidental use of insecure key sizes & misconfiguration of secrets](https://github.com/auth0/node-jsonwebtoken/pull/852)
 
