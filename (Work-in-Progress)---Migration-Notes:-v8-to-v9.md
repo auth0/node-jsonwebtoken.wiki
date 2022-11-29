@@ -4,6 +4,10 @@ With version 9 we had a couple of breaking changes.
 
 This PR removes default support for `none` on the verify method, in order to use the `none` algorithm you will need to explicitly configure `none`.
 
+#### Verifying
+
+Prior to v9 we would default to then `none` algorithm if an unsigned token was being verified, now we require it to configured in the algorithms option.
+
 #### Signing
 
 Nothing has changed with the API signing, but just to be aware you will need to specify the `none` algorithm when wanting to create unsigned tokens.
@@ -11,10 +15,6 @@ Nothing has changed with the API signing, but just to be aware you will need to 
 ```javascript
 const sign_none = jwt.sign({ foo: 'bar' }, undefined, { algorithm: 'none' });
 ```
-
-#### Verifying
-
-Prior to v9 we would default to then `none` algorithm if an unsigned token was being verified, now we require it to configured in the algorithms option.
 
 ```javascript
 const unsigned = jwt.sign({ foo: 'bar' }, 'secret', { algorithm: 'none' });
