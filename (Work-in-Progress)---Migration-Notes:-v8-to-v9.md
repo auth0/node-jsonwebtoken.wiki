@@ -2,7 +2,7 @@ With version 9 we had a couple of breaking changes.
 
 ### [fix(sign&verify)!: Remove default none support from sign and verify methods, and require it to be explicitly configured](https://github.com/auth0/node-jsonwebtoken/pull/851)
 
-This PR removes default support verify method, in order to use the `none` algorithm you will need to explicitly configure `none`.
+This PR removes default support for `none` on the verify method, in order to use the `none` algorithm you will need to explicitly configure `none`.
 
 #### Signing
 
